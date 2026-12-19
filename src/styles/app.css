@@ -1,0 +1,828 @@
+/* ---- Shared Page Layout ---- */
+.jb-page {
+  flex: 1;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+    calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.jb-page-wide {
+  max-width: 860px;
+}
+
+.jb-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jb-page-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  text-align: center;
+  flex: 1;
+}
+
+.jb-header-spacer {
+  width: 48px;
+}
+
+.jb-brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding-top: 4px;
+}
+
+.jb-wordmark {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 8vw, 44px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.jb-wordmark-jolly {
+  color: var(--color-brand);
+  text-shadow: 0 2px 0 var(--color-ink);
+}
+
+.jb-wordmark-blocks {
+  color: var(--color-primary);
+  text-shadow: 0 2px 0 var(--color-ink);
+}
+
+.jb-tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-brand);
+  font-size: 15px;
+}
+
+/* ---- Notices & Alerts ---- */
+.jb-notice {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: var(--border-w) solid var(--color-ink);
+  background: var(--color-surface);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.jb-notice-error {
+  background: var(--color-error-surface);
+  border-color: var(--color-error);
+  color: var(--color-error);
+}
+
+.jb-notice-success {
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* ---- Home Controls ---- */
+.jb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jb-field-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.jb-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.jb-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 44px 10px 14px;
+  border: var(--border-w) solid var(--color-ink);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.jb-input-icon {
+  position: absolute;
+  right: 12px;
+  color: var(--color-muted);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.jb-field-hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.jb-field-error {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-error);
+}
+
+.jb-diff-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+@media (max-width: 359px) {
+  .jb-diff-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.jb-diff-btn {
+  min-height: 46px;
+  padding: 8px 6px;
+  font-size: 14px;
+  gap: 4px;
+}
+
+.jb-home-secondary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jb-home-sec-btn {
+  flex-direction: column;
+  padding: 12px 6px;
+  font-size: 13px;
+  min-height: 70px;
+}
+
+.jb-saved-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.jb-saved-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.jb-saved-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jb-stat-label {
+  display: block;
+  font-size: 12px;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.jb-stat-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.jb-stat-score {
+  color: var(--color-brand);
+}
+
+/* ---- Game Screen (Mobile Portrait Default) ---- */
+.jb-game-shell {
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  padding: calc(8px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right))
+    calc(10px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.jb-game-top-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jb-hud-bar {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 0.7fr 0.8fr auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.jb-preview-strip {
+  display: grid;
+  grid-template-columns: 1fr 1.55fr;
+  gap: 8px;
+}
+
+.jb-preview-pill {
+  background: var(--color-surface);
+  border: var(--border-w) solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 46px;
+}
+
+.jb-preview-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.jb-next-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jb-next-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--color-grid);
+}
+
+.jb-board-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.jb-board-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.jb-board-frame {
+  padding: 4px;
+  background: var(--color-surface);
+  border: 2.5px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: inline-flex;
+}
+
+.jb-board-canvas {
+  display: block;
+  border-radius: 10px;
+}
+
+.jb-event-banner {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: var(--border-w) solid var(--color-ink);
+  background: var(--color-highlight);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 4;
+}
+
+/* ---- Controls ---- */
+.jb-ctrl-mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jb-ctrl-row-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.jb-ctrl-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jb-ctrl-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jb-ctrl-btn {
+  min-width: 44px;
+  min-height: 46px;
+  padding: 6px;
+}
+
+.jb-ctrl-hold,
+.jb-ctrl-drop {
+  min-height: 48px;
+  padding: 6px 10px;
+}
+
+.jb-hold-disabled-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.15;
+}
+
+.jb-hold-disabled-copy small {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.jb-ctrl-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Desktop & Tablet Columns (hidden on mobile portrait) */
+.jb-game-col-left,
+.jb-game-col-right {
+  display: none;
+}
+
+.jb-kbd-card {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.jb-kbd-card h2 {
+  margin: 0 0 2px;
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.jb-kbd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.jb-kbd-chip {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--color-board);
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---- Desktop / Tablet 3-Column Layout (>= 768px) ---- */
+@media (min-width: 768px) {
+  .jb-game-shell {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: grid;
+    grid-template-columns: minmax(200px, 280px) minmax(0, 1fr) minmax(200px, 280px);
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .jb-game-top-mobile,
+  .jb-game-bottom-mobile {
+    display: none;
+  }
+
+  .jb-game-col-left,
+  .jb-game-col-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .jb-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .jb-side-stats {
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .jb-side-player-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--color-grid);
+  }
+
+  .jb-side-big-score {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--color-brand);
+    line-height: 1.1;
+  }
+
+  .jb-side-substats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .jb-side-top-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .jb-section-caption {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+  }
+}
+
+/* ---- Low-Height Landscape (e.g. 568x320) ---- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .jb-game-shell {
+    max-width: 100%;
+    padding: 6px calc(10px + env(safe-area-inset-right)) 6px calc(10px + env(safe-area-inset-left));
+    display: grid;
+    grid-template-columns: minmax(150px, 1fr) minmax(140px, auto) minmax(160px, 1fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .jb-game-top-mobile,
+  .jb-game-bottom-mobile,
+  .jb-kbd-card,
+  .jb-desktop-wordmark,
+  .jb-section-caption,
+  .jb-side-player-row {
+    display: none;
+  }
+
+  .jb-game-col-left,
+  .jb-game-col-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    min-height: 0;
+  }
+
+  .jb-side-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .jb-side-stats {
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .jb-side-big-score {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--color-brand);
+    line-height: 1.1;
+  }
+
+  .jb-side-substats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .jb-side-substats .jb-stat-val {
+    font-size: 14px;
+  }
+
+  .jb-side-top-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .jb-side-top-actions .jb-btn {
+    min-height: 36px;
+    padding: 4px 6px;
+    font-size: 12px;
+  }
+
+  .jb-preview-pill {
+    min-height: 38px;
+    padding: 2px 6px;
+    overflow: hidden;
+  }
+
+  .jb-preview-pill svg {
+    max-width: 44px;
+    max-height: 32px;
+  }
+
+  .jb-ctrl-side {
+    gap: 4px;
+  }
+
+  .jb-ctrl-row-3,
+  .jb-ctrl-row-2 {
+    gap: 4px;
+  }
+
+  .jb-ctrl-btn,
+  .jb-ctrl-hold,
+  .jb-ctrl-drop {
+    min-height: 44px;
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+}
+
+/* ---- Dialogs & Pause Scrim ---- */
+.jb-scrim {
+  position: fixed;
+  inset: 0;
+  background: var(--color-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 40;
+}
+
+.jb-dialog {
+  width: min(420px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: center;
+}
+
+.jb-dialog-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.jb-dialog-body {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-muted);
+}
+
+.jb-dialog-badge {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-board);
+  font-weight: 700;
+}
+
+.jb-dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.jb-pause-divider {
+  border: 0;
+  border-top: 1px solid var(--color-grid);
+  margin: 4px 0;
+}
+
+/* ---- Result Screen ---- */
+.jb-result-card {
+  padding: 24px 18px 20px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jb-new-best-pill {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  border: var(--border-w) solid var(--color-ink);
+  background: var(--color-highlight);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.jb-final-score {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 10vw, 52px);
+  font-weight: 900;
+  color: var(--color-brand);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+
+.jb-result-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-grid);
+}
+
+/* ---- Leaderboard ---- */
+.jb-table-card {
+  padding: 10px;
+  overflow-x: auto;
+}
+
+.jb-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.jb-table th,
+.jb-table td {
+  padding: 10px 8px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.jb-table th {
+  color: var(--color-muted);
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-grid);
+}
+
+.jb-table td.num,
+.jb-table th.num {
+  text-align: right;
+}
+
+.jb-row-you {
+  background: var(--color-highlight);
+  font-weight: 800;
+}
+
+.jb-row-you td:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.jb-row-you td:last-child {
+  border-radius: 0 10px 10px 0;
+}
+
+.jb-player-cell {
+  overflow-wrap: anywhere;
+}
+
+.jb-you-tag {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ---- Settings & Help ---- */
+.jb-setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-grid);
+}
+
+.jb-setting-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.jb-toggle {
+  min-width: 68px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: var(--border-w) solid var(--color-ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.jb-toggle[aria-pressed='true'] {
+  background: var(--color-brand);
+  color: #ffffff;
+}
+
+.jb-toggle[aria-pressed='false'] {
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.jb-range-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.jb-range {
+  flex: 1;
+  accent-color: var(--color-brand);
+  height: 28px;
+}
+
+.jb-help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.jb-help-card {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.jb-help-card h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+
+.jb-help-diagram {
+  background: var(--color-board);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 82px;
+}

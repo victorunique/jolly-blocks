@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light only;
+
+  --color-bg: #fff5e7;
+  --color-bg-dot: #f1e3cf;
+  --color-surface: #fffcf6;
+  --color-board: #f3e9f8;
+  --color-grid: #ded1e6;
+  --color-ink: #382c50;
+  --color-muted: #655772;
+  --color-brand: #6950bc;
+  --color-primary: #f57668;
+  --color-highlight: #ffd05a;
+  --color-secondary: #42b8d5;
+  --color-turn-surface: #e5d9fa;
+  --color-disabled-surface: #ebe4f5;
+  --color-error: #a22b49;
+  --color-error-surface: #fce7e6;
+  --color-success: #246954;
+  --color-scrim: rgba(56, 44, 80, 0.5);
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --border-w: 2px;
+  --shadow-card: 0 3px 0 var(--color-ink);
+  --shadow-btn: 0 3px 0 var(--color-ink);
+  --shadow-btn-hover: 0 4px 0 var(--color-ink);
+  --shadow-btn-active: 0 1px 0 var(--color-ink);
+
+  --font-display: ui-rounded, 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
