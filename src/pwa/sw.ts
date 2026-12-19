@@ -27,18 +27,33 @@ function expectedContentMatches(url: string, contentType: string): boolean {
   return true;
 }
 
+async function toNonRedirectedResponse(res: Response): Promise<Response> {
+  if (!res.redirected) return res;
+  const body = await res.arrayBuffer();
+  return new Response(body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers: new Headers(res.headers),
+  });
+}
+
+async function fetchAndCacheEntry(cache: Cache, url: string): Promise<void> {
+  const fetchTarget = url === '/index.html' ? '/' : url;
+  const res = await fetch(new Request(fetchTarget, { cache: 'reload' }));
+  if (!res.ok) throw new Error(`Precache HTTP ${String(res.status)} for ${url}`);
+  const ctype = res.headers.get('content-type') ?? '';
+  if (!expectedContentMatches(url, ctype)) {
+    throw new Error(`Unexpected MIME ${ctype} for ${url}`);
+  }
+  const clean = await toNonRedirectedResponse(res);
+  await cache.put(url, clean);
+}
+
 async function precacheAll(): Promise<void> {
   const cache = await caches.open(CACHE_NAME);
   try {
     for (const url of manifestUrls) {
-      const req = new Request(url, { cache: 'reload' });
-      const res = await fetch(req);
-      if (!res.ok) throw new Error(`Precache HTTP ${String(res.status)} for ${url}`);
-      const ctype = res.headers.get('content-type') ?? '';
-      if (!expectedContentMatches(url, ctype)) {
-        throw new Error(`Unexpected MIME ${ctype} for ${url}`);
-      }
-      await cache.put(url, res);
+      await fetchAndCacheEntry(cache, url);
     }
     await cache.put(COMPLETE_MARKER, new Response(__APP_BUILD_ID__));
   } catch (err) {
@@ -50,7 +65,6 @@ async function precacheAll(): Promise<void> {
 async function cleanupOldCaches(): Promise<void> {
   const keys = await caches.keys();
   const mine = keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME);
-  // Keep at most one previous cache as fallback; delete older ones
   for (let i = 1; i < mine.length; i++) {
     const oldKey = mine[i];
     if (oldKey) await caches.delete(oldKey);
@@ -74,6 +88,17 @@ async function handleProbe(buildId: string): Promise<SwProbeReply> {
   return { type: 'PROBE_RESULT', buildId: __APP_BUILD_ID__, ready: missing.length === 0, missing };
 }
 
+async function respondToGet(req: Request, pathname: string): Promise<Response> {
+  const cache = await caches.open(CACHE_NAME);
+  if (req.mode === 'navigate' && (pathname === '/' || pathname === '/index.html')) {
+    const cachedIndex = await cache.match('/index.html');
+    if (cachedIndex) return toNonRedirectedResponse(cachedIndex);
+  }
+  const exact = await cache.match(pathname);
+  if (exact) return toNonRedirectedResponse(exact);
+  return fetch(req);
+}
+
 self.addEventListener('install', (event: ExtendableEvent) => {
   event.waitUntil(precacheAll());
 });
@@ -92,11 +117,7 @@ self.addEventListener('message', (event: ExtendableMessageEvent) => {
   if (!data) return;
   if (data.type === 'PROBE' && event.ports[0]) {
     const port = event.ports[0];
-    event.waitUntil(
-      handleProbe(data.buildId).then((reply) => {
-        port.postMessage(reply);
-      }),
-    );
+    event.waitUntil(handleProbe(data.buildId).then((reply) => { port.postMessage(reply); }));
   } else if (data.type === 'ACTIVATE' && data.buildId === __APP_BUILD_ID__) {
     event.waitUntil(self.skipWaiting());
   }
@@ -107,17 +128,5 @@ self.addEventListener('fetch', (event: FetchEvent) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-
-  event.respondWith(
-    (async () => {
-      const cache = await caches.open(CACHE_NAME);
-      if (req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) {
-        const cachedIndex = await cache.match('/index.html');
-        if (cachedIndex) return cachedIndex;
-      }
-      const exact = await cache.match(url.pathname);
-      if (exact) return exact;
-      return fetch(req);
-    })(),
-  );
+  event.respondWith(respondToGet(req, url.pathname));
 });

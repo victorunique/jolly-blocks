@@ -91,4 +91,27 @@ test.describe('Jolly Blocks 1.0 GA E2E acceptance suite', () => {
       expect(gameOverflow).toBe(false);
     });
   }
+
+  test('AC22: Service Worker activates and serves clean non-redirected reload online and offline', async ({ page, context }) => {
+    await page.goto('/');
+    await expect(page.getByRole('heading', { name: 'Jolly Blocks' })).toBeVisible();
+
+    // Wait for SW registration and activation
+    const swReady = await page.evaluate(async () => {
+      if (!('serviceWorker' in navigator)) return false;
+      const reg = await navigator.serviceWorker.ready;
+      return Boolean(reg.active);
+    });
+    expect(swReady).toBe(true);
+
+    // Reload while controlled by SW (online)
+    await page.reload({ waitUntil: 'networkidle' });
+    await expect(page.getByRole('heading', { name: 'Jolly Blocks' })).toBeVisible();
+
+    // Reload offline (cold navigation from SW cache)
+    await context.setOffline(true);
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await expect(page.getByRole('heading', { name: 'Jolly Blocks' })).toBeVisible();
+    await context.setOffline(false);
+  });
 });
